@@ -4,3 +4,4 @@ doc
 .eslintrc
 **/*.ts
 !**/*.d.ts
+test

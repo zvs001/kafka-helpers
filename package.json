@@ -1,8 +1,9 @@
 {
   "name": "@zvs001/kafka-helpers",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "main": "./index",
   "scripts": {
+    "test": "npm run prepack && node --test test/*.test.mjs; code=$?; npm run clean; exit $code",
     "prepack": "npx tsc --noEmit false",
     "postpublish": "npm run clean",
     "clean": "npx module-kit-clean"
@@ -17,6 +18,7 @@
     "url": "https://github.com/zvs001/kafka-helpers"
   },
   "devDependencies": {
+    "@types/node": "^22",
     "kafkajs": "^2.2.4",
     "module-kit": "^0.1.0",
     "typescript": "^6.0.3"

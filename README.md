@@ -32,3 +32,20 @@ await setupConsumer(consumer, {
 })
 
 ```
+
+## Long running handlers
+
+Heartbeats are sent while `eachMessage` is running, so a handler may take longer than the
+`sessionTimeout` of the consumer. If the consumer is removed from the group anyway, it joins the
+group again and the message is delivered once more, so handlers should be idempotent.
+
+A consumer can not join the group again in the middle of a handler. When another consumer joins,
+the group waits for `rebalanceTimeout` (60 seconds by default) and then gives the message to
+another consumer. Set it above the longest handler if several consumers share a group:
+
+```tsx
+const consumer = kafka.consumer({
+  groupId: `group`,
+  rebalanceTimeout: 30 * 60 * 1000,
+})
+```
